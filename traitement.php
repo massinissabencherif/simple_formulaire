@@ -36,6 +36,10 @@ $nom = trim($_POST['nom']);
 $email = trim($_POST['email']);
 $message = trim($_POST['message']);
 
+// Récupérer la valeur de l'opt-in (case à cocher)
+$optin = isset($_POST['optin']) && $_POST['optin'] === 'yes' ? 'Yes' : 'No';
+logMessage("Données reçues - Nom: $nom, Email: $email, Opt-in: $optin");
+
 if (empty($nom) || empty($email) || empty($message)) {
     logError("Champs vides dans le formulaire");
     echo "Erreur : Tous les champs sont requis.";
@@ -76,14 +80,22 @@ try {
         nom VARCHAR(255) NOT NULL,
         email VARCHAR(255) NOT NULL,
         message TEXT,
+        optin ENUM('Yes', 'No') DEFAULT 'No',
         date_creation DATETIME DEFAULT CURRENT_TIMESTAMP
     )");
     
-    $stmt = $pdo->prepare("INSERT INTO reponses (nom, email, message) VALUES (?, ?, ?)");
-    $result = $stmt->execute([$nom, $email, $message]);
+    // Vérifier si la colonne optin existe, sinon l'ajouter
+    $checkColumn = $pdo->query("SHOW COLUMNS FROM reponses LIKE 'optin'");
+    if ($checkColumn->rowCount() == 0) {
+        $pdo->exec("ALTER TABLE reponses ADD COLUMN optin ENUM('Yes', 'No') DEFAULT 'No'");
+        logMessage("Colonne optin ajoutée à la table reponses");
+    }
+    
+    $stmt = $pdo->prepare("INSERT INTO reponses (nom, email, message, optin) VALUES (?, ?, ?, ?)");
+    $result = $stmt->execute([$nom, $email, $message, $optin]);
     
     if ($result) {
-        logMessage("Nouveau message enregistré de $nom ($email)");
+        logMessage("Nouveau message enregistré de $nom ($email) - Opt-in: $optin");
         // Afficher la page de confirmation stylisée
         ?>
         <!DOCTYPE html>
