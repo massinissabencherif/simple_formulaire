@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Formulaire</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Contactez-nous</h1>
+      <p>Nous serions ravis d'avoir de vos nouvelles</p>
+    </div>
+    
+    <form action="traitement.php" method="POST">
+      <div class="form-group">
+        <label for="nom">Nom complet</label>
+        <input 
+          type="text" 
+          id="nom" 
+          name="nom" 
+          class="form-input" 
+          placeholder="Votre nom complet" 
+          required
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          class="form-input" 
+          placeholder="votre@email.com" 
+          required
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          class="form-input" 
+          placeholder="Dites-nous ce que vous avez en tête..."
+          required
+        ></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">
+        Envoyer le message
+      </button>
+    </form>
+  </div>
+</body>
+</html>
